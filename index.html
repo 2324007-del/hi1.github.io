@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binini Eğlence Dünyası</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #FFDEE9;
+            background-image: linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        h1 { font-family: 'Fredoka One', cursive; }
+        
+        .bounce-animation {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            animation: float 10s infinite ease-in;
+            bottom: -100px;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .character-card {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+        .character-card:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f0f;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center p-4">
+
+    <!-- Arka Plan Baloncukları -->
+    <div id="bubble-container"></div>
+
+    <header class="text-center mt-10 mb-8">
+        <h1 class="text-6xl text-pink-500 drop-shadow-lg bounce-animation">BİNİNİ!</h1>
+        <p class="text-xl text-blue-600 font-bold mt-2">Renkli ve Eğlenceli Dünyaya Hoş Geldin!</p>
+    </header>
+
+    <main class="w-full max-w-4xl">
+        <!-- Karakter Bölümü -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <!-- Binini Karakter 1 -->
+            <div class="character-card bg-white p-6 rounded-3xl shadow-xl border-4 border-yellow-400 text-center" onclick="playSound('Yaşasın! Oyun vakti!')">
+                <div class="text-8xl mb-4">👶</div>
+                <h2 class="text-2xl font-bold text-yellow-600">Binini</h2>
+                <p class="text-gray-600 text-sm">Gülümsemeyi çok sever!</p>
+            </div>
+
+            <!-- Binini Karakter 2 -->
+            <div class="character-card bg-white p-6 rounded-3xl shadow-xl border-4 border-pink-400 text-center" onclick="playSound('Hadi şarkı söyleyelim!')">
+                <div class="text-8xl mb-4">👧</div>
+                <h2 class="text-2xl font-bold text-pink-600">Bini</h2>
+                <p class="text-gray-600 text-sm">Dans etmeyi çok sever!</p>
+            </div>
+
+            <!-- Binini Karakter 3 -->
+            <div class="character-card bg-white p-6 rounded-3xl shadow-xl border-4 border-blue-400 text-center" onclick="playSound('Bip bip! Araba geliyor!')">
+                <div class="text-8xl mb-4">🐶</div>
+                <h2 class="text-2xl font-bold text-blue-600">Dudu</h2>
+                <p class="text-gray-600 text-sm">Çok akıllı bir dost!</p>
+            </div>
+        </div>
+
+        <!-- Etkileşimli Alan -->
+        <div class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-2xl text-center border-4 border-dashed border-purple-400">
+            <h3 class="text-3xl font-bold text-purple-600 mb-4">Eğlence Kutusu</h3>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="createConfetti()" class="bg-gradient-to-r from-pink-400 to-red-400 text-white px-8 py-4 rounded-full font-bold text-xl hover:shadow-lg transform active:scale-95 transition">
+                    Konfeti Patlat! 🎉
+                </button>
+                <button onclick="changeBackground()" class="bg-gradient-to-r from-blue-400 to-green-400 text-white px-8 py-4 rounded-full font-bold text-xl hover:shadow-lg transform active:scale-95 transition">
+                    Renkleri Değiştir! 🌈
+                </button>
+            </div>
+            <div id="message-box" class="mt-6 h-12 text-2xl font-bold text-orange-500 animate-pulse"></div>
+        </div>
+    </main>
+
+    <footer class="mt-20 text-gray-500 text-sm">
+        Binini hayranları için sevgiyle hazırlandı ❤️
+    </footer>
+
+    <script>
+        // Baloncuk oluşturma
+        function createBubbles() {
+            const container = document.getElementById('bubble-container');
+            for (let i = 0; i < 15; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                const size = Math.random() * 60 + 20 + 'px';
+                bubble.style.width = size;
+                bubble.style.height = size;
+                bubble.style.left = Math.random() * 100 + 'vw';
+                bubble.style.animationDuration = Math.random() * 5 + 5 + 's';
+                bubble.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(bubble);
+            }
+        }
+
+        // Ses/Mesaj fonksiyonu
+        function playSound(text) {
+            const msgBox = document.getElementById('message-box');
+            msgBox.innerText = text;
+            
+            // Eğer tarayıcı destekliyorsa konuşma
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tr-TR';
+                utterance.rate = 1.2;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Konfeti fonksiyonu
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 50%)`;
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                document.body.appendChild(confetti);
+
+                const animation = confetti.animate([
+                    { transform: `translate3d(0,0,0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translate3d(${(Math.random() - 0.5) * 200}px, 100vh, 0) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0, .9, .57, 1)'
+                });
+
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+
+        // Arka plan değiştirme
+        function changeBackground() {
+            const colors = [
+                'linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%)',
+                'linear-gradient(160deg, #0093E9 0%, #80D0C7 100%)',
+                'linear-gradient(62deg, #FBAB7E 0%, #F7CE68 100%)',
+                'linear-gradient(45deg, #85FFBD 0%, #FFFB7D 100%)',
+                'linear-gradient(135deg, #FF9A8B 0%, #FF6A88 55%, #FF99AC 100%)'
+            ];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            document.body.style.backgroundImage = randomColor;
+        }
+
+        window.onload = createBubbles;
+    </script>
+</body>
+</html>
